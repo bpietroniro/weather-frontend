@@ -3,7 +3,7 @@ import { Card, Text } from "@mantine/core";
 interface BasicCardProps {
   label: string;
   datum: string;
-  details: string;
+  details?: string;
 }
 
 export default function BasicCard({ label, datum, details }: BasicCardProps) {
@@ -20,11 +20,11 @@ export default function BasicCard({ label, datum, details }: BasicCardProps) {
         },
       }}
     >
-      <Text size="md" styles={{ root: { fontVariantCaps: "small-caps" } }}>
+      <Text fz="md" styles={{ root: { fontVariantCaps: "small-caps" } }}>
         {label}
       </Text>
-      <Text size="xl">{datum}</Text>
-      <Text size="sm">{details}</Text>
+      <Text fz="xl">{datum}</Text>
+      <Text fz="sm">{details}</Text>
     </Card>
   );
 }
