@@ -1,0 +1,209 @@
+{
+  "aqi": 29,
+  "idx": 5104,
+  "attributions": [
+      {
+          "url": "http://www.dec.ny.gov/",
+          "name": "New York State Department of Environmental Conservation (NYSDEC)",
+          "logo": "US-NYDEC.png"
+      },
+      {
+          "url": "http://www.airnow.gov/",
+          "name": "Air Now - US EPA"
+      },
+      {
+          "url": "https://waqi.info/",
+          "name": "World Air Quality Index Project"
+      }
+  ],
+  "city": {
+      "geo": [
+          41.49918,
+          -74.008886
+      ],
+      "name": "Newburgh, New York, USA",
+      "url": "https://aqicn.org/city/usa/newyork/newburgh",
+      "location": ""
+  },
+  "dominentpol": "pm25",
+  "iaqi": {
+      "co": {
+          "v": 1.6
+      },
+      "h": {
+          "v": 49
+      },
+      "no2": {
+          "v": 6.5
+      },
+      "o3": {
+          "v": 3
+      },
+      "p": {
+          "v": 1025.7
+      },
+      "pm25": {
+          "v": 29
+      },
+      "t": {
+          "v": 23.8
+      },
+      "w": {
+          "v": 2
+      },
+      "wg": {
+          "v": 6
+      }
+  },
+  "time": {
+      "s": "2025-10-03 08:00:00",
+      "tz": "-04:00",
+      "v": 1759478400,
+      "iso": "2025-10-03T08:00:00-04:00"
+  },
+  "forecast": {
+      "daily": {
+          "pm10": [
+              {
+                  "avg": 4,
+                  "day": "2025-10-01",
+                  "max": 4,
+                  "min": 4
+              },
+              {
+                  "avg": 5,
+                  "day": "2025-10-02",
+                  "max": 8,
+                  "min": 3
+              },
+              {
+                  "avg": 12,
+                  "day": "2025-10-03",
+                  "max": 18,
+                  "min": 7
+              },
+              {
+                  "avg": 19,
+                  "day": "2025-10-04",
+                  "max": 24,
+                  "min": 15
+              },
+              {
+                  "avg": 26,
+                  "day": "2025-10-05",
+                  "max": 36,
+                  "min": 20
+              },
+              {
+                  "avg": 29,
+                  "day": "2025-10-06",
+                  "max": 34,
+                  "min": 25
+              },
+              {
+                  "avg": 12,
+                  "day": "2025-10-07",
+                  "max": 31,
+                  "min": 10
+              },
+              {
+                  "avg": 3,
+                  "day": "2025-10-08",
+                  "max": 11,
+                  "min": 2
+              }
+          ],
+          "pm25": [
+              {
+                  "avg": 14,
+                  "day": "2025-10-01",
+                  "max": 14,
+                  "min": 13
+              },
+              {
+                  "avg": 16,
+                  "day": "2025-10-02",
+                  "max": 21,
+                  "min": 9
+              },
+              {
+                  "avg": 35,
+                  "day": "2025-10-03",
+                  "max": 54,
+                  "min": 20
+              },
+              {
+                  "avg": 57,
+                  "day": "2025-10-04",
+                  "max": 67,
+                  "min": 49
+              },
+              {
+                  "avg": 73,
+                  "day": "2025-10-05",
+                  "max": 88,
+                  "min": 62
+              },
+              {
+                  "avg": 68,
+                  "day": "2025-10-06",
+                  "max": 76,
+                  "min": 60
+              },
+              {
+                  "avg": 29,
+                  "day": "2025-10-07",
+                  "max": 70,
+                  "min": 23
+              },
+              {
+                  "avg": 10,
+                  "day": "2025-10-08",
+                  "max": 26,
+                  "min": 6
+              }
+          ],
+          "uvi": [
+              {
+                  "avg": 0,
+                  "day": "2025-10-02",
+                  "max": 0,
+                  "min": 0
+              },
+              {
+                  "avg": 1,
+                  "day": "2025-10-03",
+                  "max": 5,
+                  "min": 0
+              },
+              {
+                  "avg": 1,
+                  "day": "2025-10-04",
+                  "max": 5,
+                  "min": 0
+              },
+              {
+                  "avg": 1,
+                  "day": "2025-10-05",
+                  "max": 5,
+                  "min": 0
+              },
+              {
+                  "avg": 1,
+                  "day": "2025-10-06",
+                  "max": 5,
+                  "min": 0
+              },
+              {
+                  "avg": 1,
+                  "day": "2025-10-07",
+                  "max": 4,
+                  "min": 0
+              }
+          ]
+      }
+  },
+  "debug": {
+      "sync": "2025-10-04T04:07:01+09:00"
+  }
+}

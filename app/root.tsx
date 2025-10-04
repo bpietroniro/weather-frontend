@@ -8,7 +8,50 @@ import {
 } from "react-router";
 
 import type { Route } from "./+types/root";
-import "./app.css";
+// import "./app.css";
+
+import "@mantine/core/styles.css";
+
+import {
+  ColorSchemeScript,
+  MantineProvider,
+  mantineHtmlProps,
+  type CSSVariablesResolver,
+} from "@mantine/core";
+
+// export const cssVarResolver: CSSVariablesResolver = () => ({
+//   /** Shared CSS variables that should be accessible independent from color scheme */
+//   variables: {},
+//   /** CSS variables available only in dark color scheme */
+//   light: {
+//     "--mantine-color-text": "#FFFFFF",
+//   },
+//   /** CSS variables available only in light color scheme */
+//   dark: {
+//     "--mantine-color-text": "#FFFFFF",
+//   },
+// });
+
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" {...mantineHtmlProps}>
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <ColorSchemeScript />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        <MantineProvider /*cssVariablesResolver={cssVarResolver}*/>
+          {children}
+        </MantineProvider>
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -22,24 +65,6 @@ export const links: Route.LinksFunction = () => [
     href: "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
   },
 ];
-
-export function Layout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <Meta />
-        <Links />
-      </head>
-      <body>
-        {children}
-        <ScrollRestoration />
-        <Scripts />
-      </body>
-    </html>
-  );
-}
 
 export default function App() {
   return <Outlet />;
