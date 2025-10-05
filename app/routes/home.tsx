@@ -25,6 +25,7 @@ export default function Home() {
   ); // TODO add full response type
   const [airQualityData, setAirQualityData] = useState<any>(mockAQIData); // TODO add type
 
+  /*
   useEffect(() => {
     const getWeather = async () => {
       try {
@@ -47,6 +48,7 @@ export default function Home() {
     getWeather();
     getAirQuality();
   }, []);
+  */
 
   return (
     <Box

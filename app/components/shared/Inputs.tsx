@@ -13,13 +13,24 @@ import { DateTimePicker } from "@mantine/dates";
 import "@mantine/dates/styles.css";
 import "@mantine/core/styles/NumberInput.css";
 import { useState } from "react";
+import { fetchCurrentWeather } from "~/lib/weather";
 
 export default function Inputs() {
   const [locationFormat, setLocationFormat] = useState("latlon");
+  const [latitude, setLatitude] = useState("");
+  const [longitude, setLongitude] = useState("");
+
+  const handleSubmitLatLon = async () => {
+    const res = await fetchCurrentWeather(
+      parseFloat(latitude),
+      parseFloat(longitude),
+    );
+    // TODO
+    console.log(res);
+  };
 
   return (
     <Stack align="center">
-      {/* <Text>Choose how to set location:</Text> */}
       <SegmentedControl
         value={locationFormat}
         onChange={setLocationFormat}
@@ -44,7 +55,14 @@ export default function Inputs() {
         align="flex-end"
         visibleFrom={undefined}
       >
-        {locationFormat === "latlon" && <LatLonInputs />}
+        {locationFormat === "latlon" && (
+          <LatLonInputs
+            latitude={latitude}
+            setLatitude={setLatitude}
+            longitude={longitude}
+            setLongitude={setLongitude}
+          />
+        )}
         {locationFormat === "zip" && <ZipInputs />}
         {locationFormat === "auto" && <GeolocationInput />}
       </Flex>
@@ -53,13 +71,6 @@ export default function Inputs() {
         radius="md"
         label="Timestamp (leave blank for current conditions)"
         clearable
-        // description="(leave blank for current conditions)"
-        // descriptionProps={{
-        //   style: {
-        //     display: "inline",
-        //     justifyContent: "center",
-        //   },
-        // }}
         timePickerProps={{
           withDropdown: true,
           popoverProps: {
@@ -74,17 +85,26 @@ export default function Inputs() {
         }}
       />
 
-      <Button variant="gradient" radius="md">
+      <Button variant="gradient" radius="md" onClick={handleSubmitLatLon}>
         Get Climate Info
       </Button>
     </Stack>
   );
 }
 
-const LatLonInputs = () => {
+interface LatLonInputsProps {} // TODO
+
+const LatLonInputs = ({
+  latitude,
+  setLatitude,
+  longitude,
+  setLongitude,
+}: LatLonInputsProps) => {
   return (
     <>
       <NumberInput
+        value={latitude}
+        onChange={setLatitude}
         radius="md"
         label="Latitude"
         styles={{
@@ -95,6 +115,8 @@ const LatLonInputs = () => {
         }}
       />
       <NumberInput
+        value={longitude}
+        onChange={setLongitude}
         radius="md"
         label="Longitude"
         styles={{
@@ -108,11 +130,29 @@ const LatLonInputs = () => {
   );
 };
 
-const ZipInputs = () => {
+interface ZipInputsProps {} // TODO
+
+const ZipInputs = ({
+  zipCode,
+  setZipCode,
+  countryCode,
+  setCountryCode,
+}: ZipInputsProps) => {
   return (
     <>
-      <TextInput label="Zip Code" radius="md" />
-      <Autocomplete label="Country" radius="md" /> {/* TODO */}
+      <TextInput
+        value={zipCode}
+        onChange={setZipCode}
+        label="Zip Code"
+        radius="md"
+      />
+      <Autocomplete
+        value={countryCode}
+        onChange={setCountryCode}
+        label="Country"
+        radius="md"
+      />{" "}
+      {/* TODO */}
     </>
   );
 };
