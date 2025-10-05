@@ -1,11 +1,7 @@
-import { Burger, Container, Flex, Group, NumberInput } from "@mantine/core";
-import { DateTimePicker } from "@mantine/dates";
-import { useDisclosure } from "@mantine/hooks";
+import { Container } from "@mantine/core";
 import Inputs from "./Inputs";
 
 export function Header() {
-  const [opened, { toggle }] = useDisclosure(false);
-
   return (
     <header>
       <Container
@@ -18,11 +14,9 @@ export function Header() {
           },
         }}
       >
-        {/* Logo */}
+        {/* TODO Logo */}
 
         <Inputs />
-
-        <Burger opened={opened} onClick={toggle} hiddenFrom="xs" size="sm" />
       </Container>
     </header>
   );

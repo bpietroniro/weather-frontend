@@ -1,7 +1,7 @@
 import "@mantine/core/styles/Card.css";
 
 import type { Route } from "./+types/home";
-import { Box, Card, Code, Container, Grid } from "@mantine/core";
+import { Box, Card, Code, Container, Grid, Text } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { fetchCurrentWeather } from "~/lib/weather";
 import { fetchCurrentAirQuality } from "~/lib/air";
@@ -55,51 +55,56 @@ export default function Home() {
     >
       <Header />
 
-      <Container mt="lg">
-        <Grid gutter="xl">
+      <Container mt="xl">
+        <Grid gutter="xl" align="stretch">
           <Grid.Col span={{ base: 12, xs: 12 }}>
             <BasicCard
               label="current weather"
               datum={`${mockCurrentWeatherData.current.temp}℉`}
               details={mockCurrentWeatherData.current.weather[0].description}
-            />
+            >
+              <Text fz="xs">
+                Feels like {mockCurrentWeatherData.current.feels_like}℉
+              </Text>
+              <Text fz="xs">Air Quality: {mockAQIData.aqi}</Text>
+            </BasicCard>
           </Grid.Col>
-          <Grid.Col span={{ base: 12, xs: 4 }}>
+          <Grid.Col span={{ base: 12, xs: 6, md: 4 }}>
             <BasicCard
               label="wind"
               datum={`${mockCurrentWeatherData.current.wind_speed} mph`}
               details={`${mockCurrentWeatherData.current.wind_deg}°`} // TODO
             />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, xs: 4 }}>
+          <Grid.Col span={{ base: 12, xs: 6, md: 4 }}>
             <BasicCard
               label="humidity"
               datum={`${mockCurrentWeatherData.current.humidity} %`}
               // TODO
             />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, xs: 4 }}>
+          <Grid.Col span={{ base: 12, xs: 6, md: 4 }}>
             <BasicCard
               label="uv index"
               datum={`${mockCurrentWeatherData.current.uvi}`}
               // TODO
             />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, xs: 4 }}>
+          <Grid.Col span={{ base: 12, xs: 6, md: 4 }}>
             <BasicCard
               label="pressure"
               datum={`${mockCurrentWeatherData.current.pressure}`}
               details="millibars"
             />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, xs: 4 }}>
+          <Grid.Col span={{ base: 12, xs: 6, md: 4 }}>
             <BasicCard
               label="visibility"
               datum={`${mockCurrentWeatherData.current.visibility}`}
               details="miles"
             />
           </Grid.Col>
-          <Grid.Col span={{ base: 12, xs: 4 }}>
+          <Grid.Col span={{ base: 12, xs: 6, md: 4 }}>
             <BasicCard
               label="rain"
               datum={`${mockCurrentWeatherData.current.rain["1h"]}"`}
